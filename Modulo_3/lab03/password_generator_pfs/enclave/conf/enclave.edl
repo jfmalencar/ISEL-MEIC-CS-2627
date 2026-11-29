@@ -1,0 +1,44 @@
+/*
+ * Institution  : Instituto Superior de Engenharia de Lisboa (ISEL)
+ * Project      : Cybersecurity (Module 3 - Hardware Security): Lab 3
+ * Authors      : Jessé Ferreira de Moura Alencar (A51745)
+ *                Rodrigo Dos Ramos Pais Henriques Vitorino (A49448)
+ * File         : enclave.edl
+ * Created      : 2026-11-09
+ * Last modified: 2026-11-29
+ * Description  : Interface definitions for calls crossing the enclave boundary
+ *                (Protected File System version).
+ */
+
+enclave {
+
+    /*
+     * OCALLs required by the trusted libraries:
+     *   sgx_tstdc.edl         - thread synchronisation used internally by the
+     *                           Protected File System library;
+     *   sgx_tprotected_fs.edl - untrusted file operations (open, read, write,
+     *                           close, ...) executed by sgx_uprotected_fs.
+     */
+    from "sgx_tstdc.edl" import *;
+    from "sgx_tprotected_fs.edl" import *;
+
+    /* ECALLs: operations requested by the untrusted application. */
+    trusted {
+        public int ecall_generate_password( size_t len,
+                                            [out, size=buff_size] char *buff,
+                                            size_t buff_size );
+
+        public int ecall_generate_and_save( uint32_t password_length,
+                                            [in, string] const char *filename );
+
+        public int ecall_load_password( [in, string] const char *filename,
+                                        [out, size=password_capacity] char *password,
+                                        uint32_t password_capacity );
+    };
+
+    /* OCALLs: untrusted services requested by code executing in the enclave. */
+    untrusted {
+
+    };
+
+};
