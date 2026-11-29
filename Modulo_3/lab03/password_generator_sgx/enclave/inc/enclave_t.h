@@ -15,9 +15,11 @@
 extern "C" {
 #endif
 
-int ecall_hello_message(void);
+int ecall_generate_password(size_t len, char* buff, size_t buff_size);
+uint32_t ecall_get_sealed_size(uint32_t password_length);
+int ecall_generate_and_seal(uint32_t password_length, uint8_t* sealed_data, uint32_t sealed_capacity);
+int ecall_unseal_password(const uint8_t* sealed_data, uint32_t sealed_size, char* password, uint32_t password_capacity);
 
-sgx_status_t SGX_CDECL ocall_print_string(const char* str);
 
 #ifdef __cplusplus
 }
