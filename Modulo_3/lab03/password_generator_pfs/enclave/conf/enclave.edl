@@ -16,10 +16,13 @@ enclave {
      * OCALLs required by the trusted libraries:
      *   sgx_tstdc.edl         - thread synchronisation used internally by the
      *                           Protected File System library;
+     *   sgx_pthread.edl       - thread creation (sgx_pthread), used by the
+     *                           library to update file nodes in parallel;
      *   sgx_tprotected_fs.edl - untrusted file operations (open, read, write,
      *                           close, ...) executed by sgx_uprotected_fs.
      */
     from "sgx_tstdc.edl" import *;
+    from "sgx_pthread.edl" import *;
     from "sgx_tprotected_fs.edl" import *;
 
     /* ECALLs: operations requested by the untrusted application. */
